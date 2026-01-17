@@ -36,9 +36,9 @@ public class Desktop extends JFrame {
     private JComboBox<Currency> outputCurrency;
     private final ChartPanel chartPanel;
 
-    private final List<JButton> periodButtons; // Lista de botones de periodo
-    private final Color ACTIVE_COLOR = new Color(255, 255, 255); // Verde suave (Seleccionado)
-    private final Color INACTIVE_COLOR = new Color(108, 108, 108); // Color gris por defecto del SO
+    private final List<JButton> periodButtons;
+    private final Color ACTIVE_COLOR = new Color(255, 255, 255);
+    private final Color INACTIVE_COLOR = new Color(108, 108, 108);
     private Integer[] axisStatus;
 
     public Desktop(Stream<Currency> currencies) throws HeadlessException {
@@ -215,22 +215,15 @@ public class Desktop extends JFrame {
         paintLine(plot.getRenderer(), chart);
     }
 
-    private int drawAxis(JButton jButton) {
-        int i = jButton.isSelected() ? 255 : 0;
-        System.out.println("drawAxis = " + i);
-
-        return i;
-    }
-
     private static ValueMarker getMarker(Chart chart) {
         ValueMarker marker = new ValueMarker(chart.PointsList().getFirst().rate());
         marker.setStroke(new BasicStroke(
-                1.5f,                   // Ancho (width)
-                BasicStroke.CAP_BUTT,   // Estilo de tope de línea
-                BasicStroke.JOIN_MITER, // Estilo de unión de línea
-                10.0f,                  // Miterlimit
-                new float[]{10.0f, 6.0f},            // El patrón discontinuo (dash array)
-                0.0f                    // Fase inicial (dash phase)
+                1.5f,
+                BasicStroke.CAP_BUTT,
+                BasicStroke.JOIN_MITER,
+                10.0f,
+                new float[]{10.0f, 6.0f},
+                0.0f
         ));
         return marker;
     }
